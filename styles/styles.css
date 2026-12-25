@@ -193,10 +193,6 @@ svg {
   font-size: 14px;
 }
 
-.job-dates span {
-  display: block;
-}
-
 .job-body {
   position: relative;
   padding: 0 0 48px 32px;
@@ -258,6 +254,65 @@ svg {
 
 .job-body li::marker {
   color: var(--blue);
+}
+
+/* Several roles at one company */
+.job-body .roles {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.roles > li {
+  position: relative;
+  padding: 0 0 24px 24px;
+}
+
+.roles > li:last-child {
+  padding-bottom: 0;
+}
+
+.roles > li + li {
+  margin-top: 0;
+}
+
+/* Line and dots joining the roles */
+.roles > li::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--blue);
+}
+
+.roles > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 24px;
+  bottom: -4px;
+  left: 3px;
+  width: 2px;
+  background-color: var(--line);
+}
+
+.job h4 {
+  margin: 0;
+  color: var(--blue-text);
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.job-body .role-dates {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.job-body .roles ul {
+  margin-top: 8px;
 }
 
 /* Skills */
