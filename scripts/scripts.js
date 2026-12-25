@@ -1,97 +1,27 @@
-window.onload = function(){
-    window.setTimeout(function(){
-      document.getElementById('intro-header').className += " load";
-    }, 500);
+// Fade each block in the first time it comes on screen.
+(function () {
+  var items = document.querySelectorAll(".reveal");
 
-    window.setTimeout(function(){
-      document.getElementById('nice-header').className += " load";
-    }, 1000);
-
-    window.setTimeout(function(){
-      document.getElementById('intro-other-header').className += " load";
-    }, 1500);
-
-};
-
-$(document).ready(function() {
-  var loaded1=false;
-  var loaded2=false;
-  var loaded3=false;
-  $(window).scroll(function() {
-    if (!loaded1 && $(window).scrollTop() >  $(document).height() - $(window).height() - (screen.height * 2.5)) {
-      window.setTimeout(function(){
-        document.getElementById('aboutme-header').className += " load";
-      }, 400);
-  
-      window.setTimeout(function(){
-        document.getElementById('aboutme-body').className += " load";
-      }, 900);
-
-      loaded1=true;
-    }
-    else if (!loaded2 && $(window).scrollTop() >  $(document).height() - $(window).height() - (screen.height * 1.8)) {
-      window.setTimeout(function(){
-        document.getElementById('experience-header').className += " load";
-      }, 400);
-  
-      window.setTimeout(function(){
-        document.getElementById('experience-container').className += " load";
-      }, 900);
-      loaded2=true;
-    }
-    else if (!loaded3 && $(window).scrollTop() >  $(document).height() - $(window).height() - (screen.height * 1)) {
-      window.setTimeout(function(){
-        document.getElementById('projects-header').className += " load";
-      }, 400);
-  
-      window.setTimeout(function(){
-        document.getElementById('projects-body').className += " load";
-      }, 900);
-      loaded3=true;
-    }
-});
-});
-
-$("a").on('click', function(event) {
-  if (event.target.id === "nav-link"){
-    if (this.hash !== "") {
-      event.preventDefault();
-      var hash = this.hash;
-      $('html, body').animate({
-        scrollTop: $(hash).offset().top
-      }, 800, function(){   
-        window.location.hash = hash;
-      });
-    }
+  if (!("IntersectionObserver" in window)) {
+    items.forEach(function (el) {
+      el.classList.add("shown");
+    });
+    return;
   }
-});
 
-$(document).ready(function() {
-  $('#experience-material-tabs').each(function() {
-
-      var $active, $content, $links = $(this).find('a');
-
-      $active = $($links[0]);
-      $active.addClass('active');
-
-      $content = $($active[0].hash);
-
-      $links.not($active).each(function() {
-          $(this.hash).hide();
+  var observer = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("shown");
+          observer.unobserve(entry.target);
+        }
       });
+    },
+    { rootMargin: "0px 0px -8% 0px" }
+  );
 
-      $(this).on('click', 'a', function(e) {
-
-          $active.removeClass('active');
-          $content.hide();
-
-          $active = $(this);
-          $content = $(this.hash);
-
-          $active.addClass('active');
-          $content.show();
-
-          e.preventDefault();
-      });
+  items.forEach(function (el) {
+    observer.observe(el);
   });
-});
+})();
